@@ -342,6 +342,30 @@ def main(root: str) -> int:
     else:
         bad(f"varios dominios en las etiquetas de publicación: {sorted(hosts)} (usa set-domain.py)")
 
+    # 15. Etiquetas en línea sin contenido de bloque dentro
+    #     Un <strong> sin cerrar deja todo lo que viene después en negrita
+    #     y anida las secciones dentro del elemento de línea.
+    INLINE = {"strong", "em", "b", "i", "code", "a", "kbd", "span", "small", "sup", "sub"}
+    BLOCK = {"p", "div", "section", "table", "thead", "tbody", "tr", "td", "th",
+             "ul", "ol", "li", "h1", "h2", "h3", "h4", "h5", "h6", "pre", "blockquote"}
+    intruders = []
+    for tag in soup.find_all(list(INLINE)):
+        for child in tag.find_all(list(BLOCK)):
+            intruders.append(f"<{tag.name}> contiene <{child.name}>")
+            break
+    if not intruders:
+        ok("ninguna etiqueta en línea contiene bloques")
+    else:
+        bad(f"etiquetas en línea con bloques dentro: {sorted(set(intruders))[:5]}")
+
+    # 16. Cada <section> cuelga directamente de <main>
+    orphans = [s.get("id") for s in soup.find_all("section")
+               if s.get("id") and s.parent.name != "main"]
+    if not orphans:
+        ok("todas las secciones cuelgan de <main>")
+    else:
+        bad(f"secciones anidadas dentro de otro elemento: {orphans[:6]}")
+
     print()
     print("=" * 64)
     print(f"Resumen: {PASS} OK / {FAIL} FAIL")

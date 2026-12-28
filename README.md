@@ -21,7 +21,7 @@ wiki-microservicios/
 │   ├── lab3d.js            # motor CSS 3D, laboratorio de fallos, tarjetas, retos
 │   ├── favicon.svg         # icono del sitio
 │   └── og-image.png        # tarjeta para compartir (1200x630)
-├── verify-wiki-split.py    # verificador (27 checks)
+├── verify-wiki-split.py    # verificador (30 checks)
 ├── set-domain.py           # cambia el dominio público en las etiquetas
 ├── render.yaml             # blueprint de Render (Static Site)
 ├── robots.txt              # directivas para buscadores
@@ -126,6 +126,18 @@ contenido. El CI falla si se queda más de un dominio en esas etiquetas.
   propia política y los `assets/` no cambian entre despliegues sin versionar.
 - **No** hay paso de build real: no hay bundler, ni npm, ni framework.
 
+## Tipografía
+
+El texto está optimizado para lectura larga, no para que quepa más en pantalla:
+
+- **Cuerpo de 16 px** con interlineado 1,7.
+- **Medida de ~78 caracteres** por línea: la prosa no se estira de lado a lado en
+  pantallas anchas, que es lo que hace que el ojo pierda el principio de la línea.
+- **Contraste por encima de AA**: los grises (`--muted`, `--muted-2`) se oscurecieron
+  hasta 4,5:1 en tema claro y 5:1 en el oscuro.
+- Las cadenas largas (URLs, comandos, JSON) **parten donde haga falta** en lugar de
+  desbordar la caja.
+
 ## Interacciones
 
 **Botones de diagrama** — cada figura conmutada cambia de estado en vivo:
@@ -194,7 +206,7 @@ No se usa `prefers-color-scheme`: el modo claro-forzado es deliberado.
 python3 verify-wiki-split.py .
 ```
 
-25 checks: estructura, XML válido de los 198 SVG, `node --check` de todos los
+30 checks: estructura, XML válido de los 259 SVG, `node --check` de todos los
 scripts del proyecto, rutas relativas, contaminación CJK, splices de caja-mixta,
 fallbacks literales en `var()` dentro de SVG, ausencia de tags HTML dentro de
 `<text>` (rompe el parser SVG), textos dentro del viewBox, DOM interactivo,

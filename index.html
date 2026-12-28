@@ -3242,7 +3242,7 @@
         <tr><td><strong>Compensación</strong></td><td>Acción de negocio que compensa un efecto ya realizado. No es un rollback: No siempre es técnicamente posible deshacer.</td></tr>
         <tr><td><strong>CQRS</strong></td><td>Separación del modelo de escritura y el de lectura. En su forma simple, dos repositorios; en la completa, dos servicios.</td></tr>
         <tr><td><strong>Event Sourcing</strong></td><td>Guardar los eventos como fuente de verdad y derivar el estado reproduciéndolos.</td></tr>
-        <strong></tr>
+        <tr><td><strong>Replay</strong></td><td>Reproducir el log de eventos desde el principio para reconstruir el estado. Sólo es posible si los eventos se guardan: por eso el log no se trunca sin más.</td></tr>
         <tr><td><strong>Proyección</strong></td><td>Vista derivada de los eventos, optimizada para un tipo de consulta. Se puede reconstruir desde cero.</td></tr>
         <tr><td><strong>Circuit breaker</strong></td><td>Patrón que deja de llamar a una dependencia tras varios fallos, y falla rápido durante un periodo de espera.</td></tr>
         <tr><td><strong>Bulkhead</strong></td><td>Aislamiento de recursos por dependencia, para que una degrade solo su propio pool.</td></tr>
