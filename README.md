@@ -21,7 +21,8 @@ wiki-microservicios/
 │   ├── lab3d.js            # motor CSS 3D, laboratorio de fallos, tarjetas, retos
 │   ├── favicon.svg         # icono del sitio
 │   └── og-image.png        # tarjeta para compartir (1200x630)
-├── verify-wiki-split.py    # verificador (25 checks)
+├── verify-wiki-split.py    # verificador (27 checks)
+├── set-domain.py           # cambia el dominio público en las etiquetas
 ├── render.yaml             # blueprint de Render (Static Site)
 ├── robots.txt              # directivas para buscadores
 ├── sitemap.xml             # mapa del sitio
@@ -96,8 +97,20 @@ services:
 
 | Qué | Dónde | Por qué |
 |-----|-------|---------|
-| Dominio | `render.yaml`, `robots.txt`, `sitemap.xml`, `<link rel="canonical">` y las metas `og:url` / `og:image` | La URL por defecto de Render es `<nombre>.onrender.com`; con dominio propio hay que sustituirla en los seis sitios |
-| Imagen de portada | `assets/og-image.png` | Se regenera con el mismo script de siempre; el SVG de origen queda en `assets/og-image.svg` |
+| Dominio | `index.html`, `robots.txt` y `sitemap.xml` | La URL por defecto de Render es `<nombre>.onrender.com`; con dominio propio hay que sustituirla |
+| Imagen de portada | `assets/og-image.png` | Se regenera cuando cambia el titular; el SVG de origen queda en `assets/og-image.svg` |
+
+Para cambiar el dominio hay un script, que además actualiza las etiquetas de
+publicación de una sola vez:
+
+```bash
+python3 set-domain.py https://mi-dominio.com
+```
+
+Detecta el host que usa ahora la wiki y lo sustituye en el `canonical`, las
+metas `og:url`, `og:image` y `twitter:image`, el `Sitemap:` de `robots.txt` y
+el `<loc>` de `sitemap.xml`. No toca las URLs de ejemplo que hay dentro del
+contenido. El CI falla si se queda más de un dominio en esas etiquetas.
 
 ### Lo que NO hace falta
 

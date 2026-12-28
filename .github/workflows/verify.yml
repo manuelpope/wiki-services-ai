@@ -31,3 +31,20 @@ jobs:
             echo "::error::La wiki ha introducir una dependencia externa"
             exit 1
           fi
+
+      - name: Comprobar que el dominio es consistente
+        run: |
+          hosts=$( { grep -ohE '<link rel="canonical" href="https?://[^/"]+' index.html
+                     grep -ohE '<meta property="og:url" content="https?://[^/"]+' index.html
+                     grep -ohE '<meta property="og:image" content="https?://[^/"]+' index.html
+                     grep -ohE '<meta name="twitter:image" content="https?://[^/"]+' index.html
+                     grep -ohE '^Sitemap:\s*https?://[^/\s]+' robots.txt
+                     grep -ohE '<loc>https?://[^/<]+' sitemap.xml; } \
+                   | sed -E 's/.*https?:\/\///' | sort -u )
+          count=$(echo "$hosts" | wc -l | tr -d ' ')
+          if [ "$count" -ne 1 ]; then
+            echo "::error::Varios dominios en las etiquetas de publicación, usa set-domain.py:"
+            echo "$hosts"
+            exit 1
+          fi
+          echo "dominio único: $hosts"

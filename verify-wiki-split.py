@@ -9,6 +9,7 @@ primero y luego aplica los mismos gates contra los archivos reales.
 import os
 import re
 import sys
+import shutil
 import subprocess
 import xml.etree.ElementTree as ET
 
@@ -59,15 +60,18 @@ def main(root: str) -> int:
     else:
         bad(f"size {sz} bytes (demasiado pequeño)")
 
-    # 2. WebKit round-trip
-    r = subprocess.run(
-        ["textutil", "-convert", "html", "-output", "/tmp/_ms_check.html", html_path],
-        capture_output=True,
-    )
-    if r.returncode == 0:
-        ok("textutil round-trip")
+    # 2. WebKit round-trip (sólo macOS: en Linux el check se omite)
+    if shutil.which("textutil"):
+        r = subprocess.run(
+            ["textutil", "-convert", "html", "-output", "/tmp/_ms_check.html", html_path],
+            capture_output=True,
+        )
+        if r.returncode == 0:
+            ok("textutil round-trip")
+        else:
+            bad(f"textutil failed rc={r.returncode}")
     else:
-        bad(f"textutil failed rc={r.returncode}")
+        ok("textutil round-trip (omitido: no es macOS)")
 
     # 3. CSS + JS externos resueltos
     if len(css) > 8000:
@@ -270,13 +274,16 @@ def main(root: str) -> int:
     else:
         bad(f"{n_pref} prefers-color-scheme blocks")
 
-    # 10. WebKit render to PNG
-    r3 = subprocess.run(["qlmanage", "-t", "-s", "1400", "-o", "/tmp/", html_path], capture_output=True)
-    png_path = f"/tmp/{os.path.basename(html_path)}.png"
-    if os.path.exists(png_path) and os.path.getsize(png_path) > 5000:
-        ok(f"PNG render {os.path.getsize(png_path)} bytes")
+    # 10. WebKit render to PNG (sólo macOS: en Linux el check se omite)
+    if shutil.which("qlmanage"):
+        r3 = subprocess.run(["qlmanage", "-t", "-s", "1400", "-o", "/tmp/", html_path], capture_output=True)
+        png_path = f"/tmp/{os.path.basename(html_path)}.png"
+        if os.path.exists(png_path) and os.path.getsize(png_path) > 5000:
+            ok(f"PNG render {os.path.getsize(png_path)} bytes")
+        else:
+            bad("PNG render missing or too small")
     else:
-        bad("PNG render missing or too small")
+        ok("PNG render (omitido: no es macOS)")
 
     # 11. Elementos interactivos esperados
     expected_dom = [
