@@ -35,7 +35,7 @@ un hosting estático sin tocar nada.
 
 ## Contenido
 
-33 secciones · 42 diagramas SVG animados · 3 escenas 3D · 12 exploradores · 36 iconos.
+33 secciones · 70 diagramas SVG animados · 3 escenas 3D · 12 exploradores · 36 iconos.
 
 | # | Sección | Qué trae |
 |---|---------|----------|
@@ -126,6 +126,21 @@ contenido. El CI falla si se queda más de un dominio en esas etiquetas.
   propia política y los `assets/` no cambian entre despliegues sin versionar.
 - **No** hay paso de build real: no hay bundler, ni npm, ni framework.
 
+## Estilo de las secciones de arquitectura avanzada (28-33)
+
+- **Cinco figuras por sección**: cada una explica algo que el texto no deja claro a
+  simple vista (una secuencia, una comparación lado a lado o un estado antes/después).
+- **Negrita contenida**: la prosa no la lleva. Sólo se usa en la primera columna de las
+  tablas (el término), en los títulos de los callouts y en las etiquetas de las figuras.
+  El énfasis se consigue con la estructura, no pintando media página.
+
+## Paleta de los diagramas
+
+Cada actor tiene un color saturado (para bordes y trazos) y un tinte suave (para el
+relleno de las cajas). Los tintes son variables CSS (`--soft-client`, `--soft-service`,
+`--soft-danger`…) con su propia versión para el tema oscuro, de modo que el texto
+dentro de las cajas mantiene el contraste en los dos temas.
+
 ## Tipografía
 
 El texto está optimizado para lectura larga, no para que quepa más en pantalla:
@@ -206,7 +221,7 @@ No se usa `prefers-color-scheme`: el modo claro-forzado es deliberado.
 python3 verify-wiki-split.py .
 ```
 
-30 checks: estructura, XML válido de los 259 SVG, `node --check` de todos los
+30 checks: estructura, XML válido de los 277 SVG, `node --check` de todos los
 scripts del proyecto, rutas relativas, contaminación CJK, splices de caja-mixta,
 fallbacks literales en `var()` dentro de SVG, ausencia de tags HTML dentro de
 `<text>` (rompe el parser SVG), textos dentro del viewBox, DOM interactivo,

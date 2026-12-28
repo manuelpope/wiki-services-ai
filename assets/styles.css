@@ -44,6 +44,21 @@
   --d-flow-bad:#cf222e;
   --d-flow-warn:#9a6700;
 
+  /* Tintes: relleno suave de cada actor de la paleta. Se usan como fondo de
+     las cajas de los diagramas; el color saturado queda para el borde. */
+  --soft-client:  rgba(9, 105, 218, .12);
+  --soft-gateway: rgba(130, 80, 223, .12);
+  --soft-service: rgba(26, 127, 55, .12);
+  --soft-async:   rgba(191, 57, 137, .12);
+  --soft-data:    rgba(5, 80, 174, .12);
+  --soft-infra:   rgba(87, 96, 106, .12);
+  --soft-external:rgba(154, 103, 0, .14);
+  --soft-danger:  rgba(207, 34, 46, .12);
+  --soft-success: rgba(26, 127, 55, .12);
+  --soft-warn:    rgba(154, 103, 0, .14);
+  --soft-info:    rgba(9, 105, 218, .12);
+  --soft-purple:  rgba(111, 66, 193, .12);
+
   --shadow: 0 1px 2px rgba(31,35,40,.06), 0 8px 24px rgba(31,35,40,.06);
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -89,6 +104,19 @@
   --d-flow-bad:#f85149;
   --d-flow-warn:#d29922;
 
+  /* Tintes en oscuro: más alfa, porque el fondo es oscuro */
+  --soft-client:  rgba(88, 166, 255, .18);
+  --soft-gateway: rgba(188, 140, 255, .18);
+  --soft-service: rgba(63, 185, 80, .18);
+  --soft-async:   rgba(219, 97, 162, .18);
+  --soft-data:    rgba(88, 166, 255, .18);
+  --soft-infra:   rgba(139, 148, 158, .18);
+  --soft-external:rgba(210, 153, 34, .20);
+  --soft-danger:  rgba(248, 81, 73, .18);
+  --soft-success: rgba(63, 185, 80, .18);
+  --soft-warn:    rgba(210, 153, 34, .20);
+  --soft-info:    rgba(88, 166, 255, .18);
+  --soft-purple:  rgba(188, 140, 255, .18);
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
 }
 
