@@ -1,0 +1,16 @@
+# Ruido del sistema
+.DS_Store
+Thumbs.db
+
+# Editores y CLIs
+.vscode/
+.idea/
+
+# Configuración local de Claude Code (no debe publicarse)
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,33 @@
+name: Verificar la wiki
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias del verificador
+        run: pip install beautifulsoup4
+
+      - name: Ejecutar el verificador
+        run: python verify-wiki-split.py .
+
+      - name: Comprobar que el HTML sigue siendo autocontenido
+        run: |
+          if grep -nE 'src="https?://|href="https?://[^"]+\.css' index.html; then
+            echo "::error::La wiki ha introducir una dependencia externa"
+            exit 1
+          fi

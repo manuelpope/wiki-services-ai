@@ -1,0 +1,13 @@
+# Blueprint de Render para la wiki.
+# Static Site: sirve el HTML tal cual, sin build ni runtime en el servidor.
+# Docs: https://render.com/docs/static-sites
+services:
+  - type: web
+    name: wiki-microservicios
+    runtime: static
+    # La wiki ya es un HTML autocontenido: no hay bundler ni paso de compilación.
+    # El build sólo valida la sintaxis del JS para que un deploy con JS roto
+    # no llegue a producción.
+    buildCommand: node --check assets/app.js && node --check assets/lab3d.js
+    staticPublishPath: ./
+    autoDeploy: true
