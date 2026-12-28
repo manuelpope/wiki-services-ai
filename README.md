@@ -35,7 +35,7 @@ un hosting estático sin tocar nada.
 
 ## Contenido
 
-27 secciones · 30 diagramas SVG animados · 3 escenas 3D · 10 exploradores · 36 iconos.
+33 secciones · 42 diagramas SVG animados · 3 escenas 3D · 12 exploradores · 36 iconos.
 
 | # | Sección | Qué trae |
 |---|---------|----------|
@@ -66,6 +66,12 @@ un hosting estático sin tocar nada.
 | 25 | Type-safe AI | JSON Schema como contrato; validación en runtime; uniones discriminadas; generación de tipos; qué garantiza cada capa y qué no |
 | 26 | Self-correctness | Autocrítica, verificación externa y reparación en bucle; taxonomía de errores del agente; cuándo NO autocorregir; human-in-the-loop |
 | 27 | Optimización de tokens | Las nueve palancas por impacto; prompt caching, compactación, enrutado por modelo; **calculadora de coste por estrategia** |
+| 28 | Kafka vs RabbitMQ | Log distribuido frente a cola con enrutado, tabla de 20 dimensiones, consumer groups y rebalanceo, cuándo usar cada uno y cuándo ninguno |
+| 29 | Idempotencia | Las tres garantías de entrega, idempotencia en productor/broker/consumidor, patrón Inbox frente a Outbox, idempotencia en HTTP y catálogo de duplicados |
+| 30 | Commit en dos fases | 2PC con coordinador y participantes, el bloqueo, XA y qué motores lo soportan, y las alternativas (TCC, Saga, Outbox, coreografía) |
+| 31 | Load balancer y gateway | L4 frente a L7, algoritmos de reparto, health checks y draining, API gateway, service mesh, rate limiting y las capas del borde |
+| 32 | Consistencia lineal y quorum | PACELC, la aritmética R+W>N, lecturas obsoletas y read repair, elección de líder, split brain y fencing tokens, réplicas y RPO/RTO |
+| 33 | Particionado de datos | Motivos reales para particionar, hash frente a rangos, claves calientes y sus estrategias, rebalanceo sin downtime y scatter-gather |
 
 ## Despliegue
 
