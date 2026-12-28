@@ -13,14 +13,14 @@ Cómo funciona: primero detecta qué host usa hoy la wiki como dominio propio
 No toca ningún otro URL, así que el namespace XML del sitemap, los enlaces
 externos y las URLs de los diagramas quedan intactos.
 
-El placeholder por defecto es https://wiki-microservicios.onrender.com
-(lo que Render asigna a un Static Site sin dominio propio).
+El placeholder por defecto es https://wiki-services-ai.onrender.com
+(lo que Render asigna a un Static Site llamado wiki-services-ai).
 """
 import os
 import re
 import sys
 
-DEFAULT = "https://wiki-microservicios.onrender.com"
+DEFAULT = "https://wiki-services-ai.onrender.com"
 
 FILES = ["index.html", "robots.txt", "sitemap.xml"]
 

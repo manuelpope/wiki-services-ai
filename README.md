@@ -93,7 +93,7 @@ El blueprint completo está en `render.yaml`:
 ```yaml
 services:
   - type: web
-    name: wiki-microservicios
+    name: wiki-services-ai
     runtime: static
     buildCommand: node --check assets/app.js && node --check assets/lab3d.js
     staticPublishPath: ./
@@ -103,7 +103,7 @@ services:
 
 | Qué | Dónde | Por qué |
 |-----|-------|---------|
-| Dominio | `index.html`, `robots.txt` y `sitemap.xml` | La URL por defecto de Render es `<nombre>.onrender.com`; con dominio propio hay que sustituirla |
+| Dominio | `index.html`, `robots.txt` y `sitemap.xml` | La URL por defecto de Render es `wiki-services-ai.onrender.com` (sale del nombre del servicio en `render.yaml`); con dominio propio hay que sustituirla |
 | Imagen de portada | `assets/og-image.png` | Se regenera cuando cambia el titular; el SVG de origen queda en `assets/og-image.svg` |
 
 Para cambiar el dominio hay un script, que además actualiza las etiquetas de

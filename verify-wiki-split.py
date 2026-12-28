@@ -311,6 +311,37 @@ def main(root: str) -> int:
     else:
         bad(f"solo {len(kf)} @keyframes")
 
+    # 14. Dominio público consistente en las etiquetas de publicación
+    def host_de(url):
+        return re.sub(r"^https?://", "", url).split("/")[0].split(":")[0]
+
+    hosts = set()
+    for rx in (
+        r'<link rel="canonical" href="(https?://[^"]+)"',
+        r'<meta property="og:url" content="(https?://[^"]+)"',
+        r'<meta property="og:image" content="(https?://[^"]+)"',
+        r'<meta name="twitter:image" content="(https?://[^"]+)"',
+    ):
+        for m in re.finditer(rx, raw):
+            hosts.add(host_de(m.group(1)))
+
+    for fname, rx in (
+        ("robots.txt", r"^Sitemap:\s*(https?://\S+)"),
+        ("sitemap.xml", r"<loc>(https?://[^<]+)</loc>"),
+    ):
+        fpath = os.path.join(root, fname)
+        if os.path.exists(fpath):
+            with open(fpath, encoding="utf-8") as fh:
+                for m in re.finditer(rx, fh.read(), re.M):
+                    hosts.add(host_de(m.group(1)))
+
+    if len(hosts) == 1:
+        ok(f"dominio único en las etiquetas: {hosts.pop()}")
+    elif not hosts:
+        bad("no se encontró ningún dominio en canonical / og / sitemap")
+    else:
+        bad(f"varios dominios en las etiquetas de publicación: {sorted(hosts)} (usa set-domain.py)")
+
     print()
     print("=" * 64)
     print(f"Resumen: {PASS} OK / {FAIL} FAIL")

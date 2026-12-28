@@ -3,7 +3,7 @@
 # Docs: https://render.com/docs/static-sites
 services:
   - type: web
-    name: wiki-microservicios
+    name: wiki-services-ai
     runtime: static
     # La wiki ya es un HTML autocontenido: no hay bundler ni paso de compilación.
     # El build sólo valida la sintaxis del JS para que un deploy con JS roto
