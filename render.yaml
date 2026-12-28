@@ -1,13 +1,15 @@
 # Blueprint de Render para la wiki.
-# Static Site: sirve el HTML tal cual, sin build ni runtime en el servidor.
+# Static Site: sirve el HTML tal cual, sin runtime en el servidor.
 # Docs: https://render.com/docs/static-sites
 services:
   - type: web
     name: wiki-services-ai
     runtime: static
+    branch: main
     # La wiki ya es un HTML autocontenido: no hay bundler ni paso de compilación.
     # El build sólo valida la sintaxis del JS para que un deploy con JS roto
-    # no llegue a producción.
-    buildCommand: node --check assets/app.js && node --check assets/lab3d.js
+    # no llegue a producción. Si la imagen de build no trae Node, se omite el
+    # chequeo en lugar de tumbar el deploy (el CI de GitHub ya lo cubre).
+    buildCommand: if command -v node >/dev/null 2>&1; then node --check assets/app.js && node --check assets/lab3d.js; else echo "sin node: se omite la validación del JS"; fi
     staticPublishPath: ./
     autoDeploy: true
